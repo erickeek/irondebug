@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="demo">
+<head>
+    <meta charset="UTF-8">
+    <title>IronDebug verify</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body>
+<div ng-controller="UserController">
+    <span id="out-name">{{ name }}</span>
+    <span id="out-age">{{ age }}</span>
+    <span id="out-active">{{ active }}</span>
+    <span id="out-city">{{ address.city }}</span>
+</div>
+<script>
+    angular.module('demo', [])
+        .controller('UserController', function ($scope) {
+            $scope.name = 'Erick';
+            $scope.age = 33;
+            $scope.active = true;
+            $scope.address = { city: 'Maringá', zip: '87000-000' };
+        });
+    window.IRONBUG_DEBUG = true;
+</script>
+<script src="../ironbug.js"></script>
+</body>
+</html>

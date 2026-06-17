@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "IronDebug",
+  "description": "Inspect and edit AngularJS controller scopes from a DevTools panel.",
+  "version": "1.0",
+  "action": {
+    "default_icon": "ironbug.png"
+  },
+  "devtools_page": "devtools.html",
+  "permissions": [],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "ironbug-core.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}

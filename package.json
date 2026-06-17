@@ -1,0 +1,10 @@
+{
+  "name": "irondebug",
+  "version": "1.0.0",
+  "description": "Inspect and edit AngularJS controller scopes — DevTools panel + standalone overlay.",
+  "main": "index.js",
+  "scripts": {
+    "build:standalone": "node -e \"const fs=require('fs');fs.writeFileSync('ironbug.js', fs.readFileSync('ironbug-core.js','utf8')+'\\n'+fs.readFileSync('ironbug-overlay-ui.js','utf8'))\""
+  },
+  "private": true
+}

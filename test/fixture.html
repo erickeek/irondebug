@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="demo">
+<head>
+    <meta charset="UTF-8">
+    <title>IronDebug fixture</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; max-width: 640px; }
+        section { border: 1px solid #ccc; border-radius: 8px; padding: 12px 16px; margin: 12px 0; }
+        h3 { margin-top: 0; }
+        code { background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+    </style>
+    <!-- AngularJS 1.x from CDN -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body>
+<h1>IronDebug — fixture</h1>
+<p>Open DevTools → <strong>IronDebug</strong> tab, or load the standalone overlay
+   (see bottom of this file). Edit values there and watch the bindings below update.</p>
+
+<section ng-controller="UserController">
+    <h3>UserController</h3>
+    <p>name: <code>{{ name }}</code></p>
+    <p>age: <code>{{ age }}</code></p>
+    <p>active: <code>{{ active }}</code></p>
+    <p>address.city: <code>{{ address.city }}</code></p>
+    <p>tags: <code>{{ tags.join(', ') }}</code></p>
+</section>
+
+<section ng-controller="CartController">
+    <h3>CartController</h3>
+    <p>itemCount: <code>{{ itemCount }}</code></p>
+    <p>total: <code>{{ total }}</code></p>
+    <p>coupon: <code>{{ coupon }}</code></p>
+</section>
+
+<script>
+    angular.module('demo', [])
+        .controller('UserController', function ($scope) {
+            $scope.name = 'Erick';
+            $scope.age = 33;
+            $scope.active = true;
+            $scope.address = { city: 'Maringá', zip: '87000-000' };
+            $scope.tags = ['admin', 'beta'];
+        })
+        .controller('CartController', function ($scope) {
+            $scope.itemCount = 3;
+            $scope.total = 149.9;
+            $scope.coupon = 'IRON10';
+        });
+</script>
+
+<!--
+  To test the STANDALONE overlay instead of the extension, uncomment below
+  (after running `npm run build:standalone`) and reload:
+
+  <script>window.IRONBUG_DEBUG = true;</script>
+  <script src="../ironbug.js"></script>
+-->
+</body>
+</html>
